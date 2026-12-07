@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusBite | Delivery Universitario Express</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN GLOBAL (Consistencia y Control del usuario) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo" onclick="navigateTo('home')">Campus<span>Bite</span> 🍔</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <button class="nav-btn active" data-target="home" onclick="navigateTo('home')">Inicio</button>
+        <button class="nav-btn" data-target="auth" onclick="navigateTo('auth')">Mi Cuenta</button>
+        <button class="nav-btn" data-target="menu" onclick="navigateTo('menu')">Pedir Ahora</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PANTALLA 1: INICIO -->
+    <section id="home" class="screen active">
+      <div class="hero">
+        <span class="badge">⚡ Entrega en 15 min directo a tu facultad</span>
+        <h1>Tu almuerzo entre clases, sin hacer filas.</h1>
+        <p>Pide en 3 clics y recibe tu comida caliente en la puerta de tu pabellón antes de que empiece tu siguiente clase.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('menu')">Ver Menú Express</button>
+          <button class="btn btn-outline btn-lg" onclick="navigateTo('auth')">Crear Cuenta Universitaria</button>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="card">
+          <h3>1. Elige rápido</h3>
+          <p>Menús diseñados para comer en menos de 20 minutos.</p>
+        </article>
+        <article class="card">
+          <h3>2. Indica tu pabellón</h3>
+          <p>Sin direcciones complejas. Solo dinos en qué aula o patio estás.</p>
+        </article>
+        <article class="card">
+          <h3>3. Sigue tu pedido</h3>
+          <p>Visualiza en tiempo real cuándo sale de cocina y llega a ti.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: FORMULARIO DE REGISTRO / ACCESO -->
+    <section id="auth" class="screen">
+      <div class="form-wrapper">
+        <button class="btn-back" onclick="navigateTo('home')">← Volver al inicio</button>
+        <h2>Acceso Estudiantil</h2>
+        <p class="subtitle">Usa tu correo institucional para obtener envío gratis.</p>
+
+        <!-- Mensaje de estado global del formulario -->
+        <div id="form-status" class="status-banner hidden" role="alert"></div>
+
+        <form id="student-form" novalidate>
+          <div class="form-group">
+            <label for="fullname">Nombre completo</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Ej. Camila Torres" required>
+            <small class="error-msg" id="error-fullname"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo universitario (.edu)</label>
+            <input type="email" id="email" name="email" placeholder="camila@universidad.edu" required>
+            <small class="error-msg" id="error-email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="faculty">Punto de entrega habitual</label>
+            <select id="faculty" name="faculty" required>
+              <option value="">Selecciona tu pabellón...</option>
+              <option value="ingenieria">Pabellón de Ingeniería</option>
+              <option value="ciencias">Facultad de Ciencias y Letras</option>
+              <option value="biblioteca">Explanada Biblioteca Central</option>
+              <option value="artes">Edificio de Diseño y Artes</option>
+            </select>
+            <small class="error-msg" id="error-faculty"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña (mínimo 6 caracteres)</label>
+            <input type="password" id="password" name="password" placeholder="••••••" required>
+            <small class="error-msg" id="error-password"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Guardar y continuar al menú</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESULTADOS (CATÁLOGO Y ESTADO DEL PEDIDO) -->
+    <section id="menu" class="screen">
+      <div class="screen-header">
+        <div>
+          <button class="btn-back" onclick="navigateTo('home')">← Volver</button>
+          <h2>Menú Express del Día</h2>
+          <p id="user-greeting" class="subtitle">Entrega estimada: 12 - 15 min</p>
+        </div>
+      </div>
+
+      <!-- Barra de estado del pedido activo (Visibilidad del estado del sistema) -->
+      <div id="order-tracker" class="tracker-box hidden">
+        <div class="tracker-header">
+          <span class="pulse-dot"></span>
+          <strong id="tracker-title">Pedido en preparación</strong>
+          <span id="tracker-eta" class="eta-tag">Llega en 12 min</span>
+        </div>
+        <div class="progress-bar">
+          <div id="tracker-progress" class="progress-fill" style="width: 35%;"></div>
+        </div>
+        <p id="tracker-desc" class="tracker-detail">La cocina recibió tu orden y está empacando tus alimentos.</p>
+      </div>
+
+      <!-- Lista de productos -->
+      <div class="menu-layout">
+        <div class="products-grid" id="products-list">
+          <!-- Producto 1 -->
+          <article class="product-card">
+            <div class="product-info">
+              <span class="tag">Listo en 8 min</span>
+              <h3>Wrap de Pollo Crispy + Bebida</h3>
+              <p>Tortilla integral, pechuga crujiente, lechuga, salsa miel-mostaza y limonada.</p>
+              <div class="product-footer">
+                <span class="price">$5.50</span>
+                <button class="btn btn-primary" onclick="selectProduct('Wrap de Pollo Crispy + Bebida', 5.50)">Pedir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="product-card">
+            <div class="product-info">
+              <span class="tag">Listo en 10 min</span>
+              <h3>Bowl Teriyaki Express</h3>
+              <p>Arroz jazmín, pollo glaseado, palta, edamame y semillas de sésamo.</p>
+              <div class="product-footer">
+                <span class="price">$6.80</span>
+                <button class="btn btn-primary" onclick="selectProduct('Bowl Teriyaki Express', 6.80)">Pedir</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto 3 -->
+          <article class="product-card">
+            <div class="product-info">
+              <span class="tag">Listo en 5 min</span>
+              <h3>Combo Sándwich Club + Café</h3>
+              <p>Triple de pavo, queso, tocino crocante y café americano recién pasado.</p>
+              <div class="product-footer">
+                <span class="price">$4.90</span>
+                <button class="btn btn-primary" onclick="selectProduct('Combo Sándwich Club + Café', 4.90)">Pedir</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VENTANA EMERGENTE (MODAL) DE CONFIRMACIÓN -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="Cerrar ventana">✕</button>
+      <div class="modal-icon">🛒</div>
+      <h3 id="modal-title">Confirmar pedido rápido</h3>
+      <p id="modal-product-name" class="modal-highlight"></p>
+      <p id="modal-delivery-point" class="modal-subtext">Punto de entrega: Explanada Biblioteca Central</p>
+      <div class="modal-total">
+        <span>Total a pagar:</span>
+        <strong id="modal-product-price">$0.00</strong>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="confirmOrder()">Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
